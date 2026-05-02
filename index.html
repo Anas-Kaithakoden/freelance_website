@@ -1,0 +1,1433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Anas Kaithakoden — Automation systems for small businesses. WhatsApp automation, lead capture, AI voice receptionists, and workflow automation.">
+  <title>Anas Kaithakoden — Automation Engineer</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    /* ============================================
+       RESET & BASE
+    ============================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:           #08101C;
+      --bg2:          #0D1625;
+      --bg3:          #131E30;
+      --bg4:          #1A2640;
+      --accent:       #00C896;
+      --accent-dim:   rgba(0, 200, 150, 0.10);
+      --accent-bdr:   rgba(0, 200, 150, 0.28);
+      --text:         #DDE6F5;
+      --text-dim:     #9AAFC8;
+      --text-muted:   #5C7095;
+      --border:       rgba(255, 255, 255, 0.06);
+      --border-lt:    rgba(255, 255, 255, 0.11);
+      --shadow:       0 4px 28px rgba(0,0,0,0.45);
+      --glow:         0 0 48px rgba(0,200,150,0.13);
+      --r:            14px;
+      --r-sm:         8px;
+      --fh:           'Syne', sans-serif;
+      --fb:           'DM Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: var(--fb);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* dot-grid atmosphere */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(255,255,255,0.035) 1px, transparent 1px);
+      background-size: 30px 30px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    section, nav, footer, div[id] { position: relative; z-index: 1; }
+
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+    h1, h2, h3, h4 { font-family: var(--fh); line-height: 1.15; }
+    a { color: var(--accent); text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    /* ============================================
+       BUTTONS
+    ============================================ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 14px 28px;
+      border-radius: var(--r-sm);
+      font-family: var(--fb);
+      font-size: 0.94rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      border: none;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #07111E;
+      font-weight: 700;
+    }
+    .btn-primary:hover {
+      background: #00dfa7;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(0,200,150,0.35);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border-lt);
+    }
+    .btn-outline:hover {
+      border-color: var(--accent-bdr);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    /* ============================================
+       NAV
+    ============================================ */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 100;
+      transition: all 0.3s ease;
+    }
+    nav.scrolled {
+      background: rgba(8,16,28,0.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+
+    .nav-logo {
+      font-family: var(--fh);
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--text);
+      letter-spacing: -0.03em;
+    }
+    .nav-logo span { color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--text-dim);
+      font-size: 0.88rem;
+      font-weight: 400;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    .nav-cta {
+      background: var(--accent) !important;
+      color: #07111E !important;
+      font-weight: 700 !important;
+      padding: 8px 18px;
+      border-radius: 7px;
+      font-size: 0.85rem !important;
+    }
+    .nav-cta:hover { background: #00dfa7 !important; transform: translateY(-1px); }
+
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--text);
+      font-size: 1.3rem;
+      cursor: pointer;
+    }
+
+    /* ============================================
+       HERO
+    ============================================ */
+    #hero {
+      padding: 158px 0 96px;
+      overflow: hidden;
+    }
+
+    /* green glow orb */
+    #hero::after {
+      content: '';
+      position: absolute;
+      width: 700px; height: 700px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,200,150,0.10) 0%, transparent 68%);
+      top: -150px; right: -150px;
+      pointer-events: none;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-dim);
+      border: 1px solid var(--accent-bdr);
+      color: var(--accent);
+      padding: 5px 14px;
+      border-radius: 100px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      margin-bottom: 26px;
+    }
+    .hero-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: blink 2.2s ease-in-out infinite;
+    }
+    @keyframes blink {
+      0%,100% { opacity:1; transform:scale(1); }
+      50%      { opacity:0.4; transform:scale(0.75); }
+    }
+
+    #hero h1 {
+      font-size: clamp(2.6rem, 6vw, 4.4rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.06;
+      margin-bottom: 24px;
+      max-width: 680px;
+    }
+    #hero h1 .hi { color: var(--accent); }
+
+    #hero > .container > p {
+      font-size: 1.08rem;
+      color: var(--text-dim);
+      max-width: 540px;
+      margin-bottom: 40px;
+      font-weight: 300;
+      line-height: 1.72;
+    }
+
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+
+    .hero-stats {
+      display: flex;
+      gap: 48px;
+      margin-top: 64px;
+      padding-top: 40px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .stat { display: flex; flex-direction: column; }
+    .stat-n {
+      font-family: var(--fh);
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: var(--text);
+    }
+    .stat-l { font-size: 0.8rem; color: var(--text-muted); margin-top: 2px; }
+
+    /* ============================================
+       TOOL BAR
+    ============================================ */
+    #tools {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--bg2);
+      padding: 22px 0;
+    }
+    .tools-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .tools-label {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      margin-right: 6px;
+      white-space: nowrap;
+    }
+    .tool-pill {
+      background: var(--bg3);
+      border: 1px solid var(--border-lt);
+      color: var(--text-dim);
+      padding: 5px 13px;
+      border-radius: 100px;
+      font-size: 0.78rem;
+    }
+
+    /* ============================================
+       SECTION SHARED
+    ============================================ */
+    .section { padding: 96px 0; }
+
+    .sec-tag {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .sec-title {
+      font-size: clamp(1.8rem, 4vw, 2.55rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 14px;
+    }
+    .sec-sub {
+      font-size: 0.97rem;
+      color: var(--text-dim);
+      max-width: 500px;
+      font-weight: 300;
+    }
+    .sec-head { margin-bottom: 56px; }
+
+    /* ============================================
+       PROBLEMS
+    ============================================ */
+    #problems { background: var(--bg2); }
+
+    .problems-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
+    }
+    .problem-card {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 22px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      transition: border-color 0.22s, transform 0.22s;
+    }
+    .problem-card:hover {
+      border-color: rgba(255,90,70,0.3);
+      transform: translateY(-2px);
+    }
+    .p-icon { font-size: 1.25rem; flex-shrink: 0; margin-top: 1px; }
+    .problem-card h3 {
+      font-family: var(--fb);
+      font-size: 0.93rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .problem-card p { font-size: 0.83rem; color: var(--text-muted); }
+
+    /* ============================================
+       HOW IT WORKS
+    ============================================ */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+    }
+    .step { padding: 28px 24px; position: relative; }
+    .step:not(:last-child)::after {
+      content: '→';
+      position: absolute;
+      right: -6px; top: 38px;
+      color: var(--accent);
+      font-size: 1.1rem;
+      z-index: 2;
+    }
+    .step-n {
+      font-family: var(--fh);
+      font-size: 3.2rem;
+      font-weight: 800;
+      color: rgba(0,200,150,0.10);
+      line-height: 1;
+      margin-bottom: 14px;
+      letter-spacing: -0.05em;
+    }
+    .step h3 { font-size: 0.97rem; font-weight: 700; margin-bottom: 8px; }
+    .step p { font-size: 0.84rem; color: var(--text-muted); }
+
+    /* ============================================
+       SERVICES
+    ============================================ */
+    #services { background: var(--bg2); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+    .svc-card {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 28px;
+      transition: all 0.28s ease;
+    }
+    .svc-card:hover {
+      border-color: var(--accent-bdr);
+      box-shadow: var(--glow);
+      transform: translateY(-4px);
+    }
+    .svc-icon {
+      width: 44px; height: 44px;
+      border-radius: var(--r-sm);
+      background: var(--accent-dim);
+      border: 1px solid var(--accent-bdr);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+    }
+    .svc-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 10px; }
+    .svc-card p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 16px; }
+    .svc-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .svc-list li {
+      font-size: 0.81rem;
+      color: var(--text-dim);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .svc-list li::before {
+      content: '✓';
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.73rem;
+      flex-shrink: 0;
+    }
+
+    /* ============================================
+       PROJECTS
+    ============================================ */
+    .proj-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 18px;
+    }
+    .proj-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 28px;
+      transition: all 0.28s ease;
+    }
+    .proj-card:hover {
+      border-color: var(--border-lt);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+    .proj-num {
+      font-size: 0.72rem;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .proj-card h3 { font-size: 1.03rem; font-weight: 700; margin-bottom: 10px; }
+    .proj-prob {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      font-style: italic;
+      margin-bottom: 12px;
+    }
+    .proj-built { font-size: 0.85rem; color: var(--text-dim); margin-bottom: 16px; line-height: 1.6; }
+    .proj-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+    .tag {
+      background: var(--bg4);
+      color: var(--text-dim);
+      padding: 3px 10px;
+      border-radius: 100px;
+      font-size: 0.73rem;
+    }
+    .proj-result {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-dim);
+      border: 1px solid var(--accent-bdr);
+      border-radius: var(--r-sm);
+      padding: 10px 14px;
+      font-size: 0.8rem;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    /* ============================================
+       TESTIMONIALS
+    ============================================ */
+    #testimonials { background: var(--bg2); }
+
+    .test-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+    .test-card {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 28px;
+      transition: border-color 0.2s;
+    }
+    .test-card:hover { border-color: var(--border-lt); }
+    .stars { color: #F59E0B; font-size: 0.9rem; margin-bottom: 14px; letter-spacing: 2px; }
+    .test-text {
+      font-size: 0.91rem;
+      color: var(--text-dim);
+      font-style: italic;
+      margin-bottom: 20px;
+      line-height: 1.72;
+    }
+    .test-author { display: flex; align-items: center; gap: 12px; }
+    .avatar {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      background: var(--bg4);
+      border: 1px solid var(--border-lt);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--fh);
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    .author-name { font-size: 0.88rem; font-weight: 600; }
+    .author-proj { font-size: 0.75rem; color: var(--text-muted); }
+    .plat-badge {
+      margin-left: auto;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      background: var(--bg4);
+      padding: 2px 9px;
+      border-radius: 100px;
+      white-space: nowrap;
+    }
+
+    /* ============================================
+       WHY ME
+    ============================================ */
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 52px;
+      align-items: center;
+    }
+    .why-pts { display: flex; flex-direction: column; gap: 24px; }
+    .why-pt { display: flex; gap: 16px; align-items: flex-start; }
+    .why-ico {
+      width: 40px; height: 40px;
+      border-radius: var(--r-sm);
+      background: var(--accent-dim);
+      border: 1px solid var(--accent-bdr);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--accent);
+      font-size: 0.95rem;
+    }
+    .why-t h4 { font-size: 0.93rem; font-weight: 700; margin-bottom: 4px; }
+    .why-t p { font-size: 0.83rem; color: var(--text-muted); }
+
+    .id-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 36px 32px;
+      text-align: center;
+    }
+
+    /* ── PHOTO PLACEHOLDER ──
+       To add your photo, replace the .photo-wrap div with:
+       <img src="your-photo.jpg" alt="Anas Kaithakoden"
+            style="width:84px;height:84px;border-radius:50%;object-fit:cover;
+                   margin:0 auto 20px;border:2px solid var(--accent-bdr);">
+    ────────────────────────── */
+    .photo-wrap {
+      width: 84px; height: 84px;
+      border-radius: 50%;
+      background: var(--bg3);
+      border: 2px dashed var(--accent-bdr);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 6px;
+      color: var(--accent);
+      font-family: var(--fh);
+      font-size: 1.6rem;
+      font-weight: 800;
+    }
+    .photo-hint {
+      font-size: 0.67rem;
+      color: var(--text-muted);
+      font-style: italic;
+      margin-bottom: 18px;
+    }
+
+    .id-name { font-size: 1.2rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 4px; }
+    .id-role { font-size: 0.83rem; color: var(--accent); margin-bottom: 18px; }
+    .id-bio { font-size: 0.85rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 24px; }
+
+    .socials { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+    .soc-link {
+      width: 36px; height: 36px;
+      border-radius: var(--r-sm);
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      transition: all 0.2s;
+    }
+    .soc-link:hover { border-color: var(--accent-bdr); color: var(--accent); }
+
+    /* ============================================
+       CTA
+    ============================================ */
+    #cta { padding: 96px 0; }
+    .cta-box {
+      background: linear-gradient(140deg, var(--bg2) 0%, var(--bg3) 100%);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 80px 48px;
+      text-align: center;
+      overflow: hidden;
+      position: relative;
+    }
+    .cta-box::before {
+      content: '';
+      position: absolute;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,200,150,0.07) 0%, transparent 70%);
+      top: -150px; right: -100px;
+      pointer-events: none;
+    }
+    .cta-box h2 {
+      font-size: clamp(1.8rem, 4vw, 2.9rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 14px;
+    }
+    .cta-box p {
+      font-size: 1rem;
+      color: var(--text-dim);
+      max-width: 440px;
+      margin: 0 auto 36px;
+      font-weight: 300;
+    }
+    .cta-acts { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+    /* ============================================
+       CONTACT
+    ============================================ */
+    #contact { background: var(--bg2); padding: 80px 0; }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 52px;
+      align-items: start;
+    }
+    .contact-info h2 { font-size: 1.85rem; font-weight: 800; letter-spacing: -0.025em; margin-bottom: 10px; }
+    .contact-info > p { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 28px; font-weight: 300; }
+
+    .c-methods { display: flex; flex-direction: column; gap: 12px; }
+    .c-method {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 15px 18px;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: var(--r-sm);
+      color: var(--text);
+      transition: all 0.2s;
+    }
+    .c-method:hover { border-color: var(--accent-bdr); transform: translateX(4px); }
+    .c-ico {
+      width: 36px; height: 36px;
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+    .ico-wa    { background: rgba(37,211,102,0.1);  color: #25D366; }
+    .ico-email { background: rgba(59,130,246,0.1);  color: #3B82F6; }
+    .ico-cal   { background: var(--accent-dim);     color: var(--accent); }
+    .c-method strong { display: block; font-size: 0.87rem; font-weight: 600; }
+    .c-method span   { font-size: 0.77rem; color: var(--text-muted); }
+
+    .profiles { display: flex; flex-direction: column; gap: 12px; }
+    .prof-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 15px 18px;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: var(--r-sm);
+      color: var(--text);
+      transition: all 0.2s;
+    }
+    .prof-link:hover { border-color: var(--border-lt); transform: translateX(4px); }
+    .prof-left { display: flex; align-items: center; gap: 12px; }
+    .prof-ico {
+      width: 36px; height: 36px;
+      border-radius: 8px;
+      background: var(--bg4);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.88rem;
+      color: var(--text-dim);
+    }
+    .prof-link strong { display: block; font-size: 0.87rem; }
+    .prof-link span   { font-size: 0.75rem; color: var(--text-muted); }
+    .prof-arr { color: var(--text-muted); font-size: 0.8rem; }
+
+    /* ============================================
+       FOOTER
+    ============================================ */
+    footer {
+      padding: 26px 0;
+      border-top: 1px solid var(--border);
+    }
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .foot-copy { font-size: 0.8rem; color: var(--text-muted); }
+    .foot-links { display: flex; gap: 20px; }
+    .foot-links a { font-size: 0.8rem; color: var(--text-muted); transition: color 0.2s; }
+    .foot-links a:hover { color: var(--text); }
+
+    /* ============================================
+       WHATSAPP FLOAT
+    ============================================ */
+    .wa-float {
+      position: fixed;
+      bottom: 28px; right: 28px;
+      width: 54px; height: 54px;
+      border-radius: 50%;
+      background: #25D366;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff;
+      font-size: 1.5rem;
+      box-shadow: 0 4px 24px rgba(37,211,102,0.45);
+      z-index: 200;
+      transition: transform 0.25s, box-shadow 0.25s;
+      animation: wa-bob 3s ease-in-out infinite;
+    }
+    .wa-float:hover {
+      transform: scale(1.1);
+      box-shadow: 0 8px 32px rgba(37,211,102,0.55);
+    }
+    @keyframes wa-bob {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(-5px); }
+    }
+
+    /* ============================================
+       SCROLL REVEAL
+    ============================================ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.58s ease, transform 0.58s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .d1 { transition-delay: 0.08s; }
+    .d2 { transition-delay: 0.16s; }
+    .d3 { transition-delay: 0.24s; }
+    .d4 { transition-delay: 0.32s; }
+
+    /* ============================================
+       MOBILE
+    ============================================ */
+    @media (max-width: 820px) {
+      .why-grid    { grid-template-columns: 1fr; }
+      .contact-grid{ grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 700px) {
+      .nav-links { display: none; }
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 68px; left: 0; right: 0;
+        background: rgba(8,16,28,0.97);
+        backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--border);
+        padding: 20px 24px;
+        gap: 20px;
+      }
+      .nav-toggle { display: block; }
+
+      #hero { padding: 120px 0 72px; }
+      .hero-stats { gap: 24px; }
+
+      .steps {
+        grid-template-columns: 1fr;
+      }
+      .step:not(:last-child)::after {
+        content: '↓';
+        right: auto; left: 24px;
+        top: auto; bottom: -18px;
+        font-size: 1rem;
+      }
+
+      .cta-box { padding: 48px 24px; }
+      .section { padding: 72px 0; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ============================================================
+     NAV
+============================================================ -->
+<nav id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">Anas<span>.</span></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#testimonials">Reviews</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li>
+          <a href="https://wa.me/917593990135?text=Hi%20Anas%2C%20I%20found%20your%20website%20and%20I%27m%20interested%20in%20automation%20for%20my%20business."
+             target="_blank" class="nav-cta">
+            <i class="fab fa-whatsapp"></i> WhatsApp
+          </a>
+        </li>
+      </ul>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </div>
+</nav>
+
+
+<!-- ============================================================
+     HERO
+============================================================ -->
+<section id="hero">
+  <div class="container">
+    <div class="hero-tag">
+      <span class="hero-dot"></span>
+      Available for new projects
+    </div>
+    <h1>Never Miss a<br>Lead <span class="hi">Again.</span></h1>
+    <p>
+      I build automation systems that capture your leads, respond instantly, and follow up
+      automatically — so you can focus on running your business, not chasing customers.
+    </p>
+    <div class="hero-actions">
+      <a href="https://wa.me/917593990135?text=Hi%20Anas%2C%20I%20found%20your%20website%20and%20I%27m%20interested%20in%20automation%20for%20my%20business."
+         target="_blank" class="btn btn-primary">
+        <i class="fab fa-whatsapp"></i> Message on WhatsApp
+      </a>
+      <a href="https://calendly.com/anaskaithakoden/30min" target="_blank" class="btn btn-outline">
+        <i class="far fa-calendar-alt"></i> Book a Free Call
+      </a>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ============================================================
+     TOOL BAR
+============================================================ -->
+<div id="tools">
+  <div class="container">
+    <div class="tools-row">
+      <span class="tools-label">Tools I use</span>
+      <span class="tool-pill">n8n</span>
+      <span class="tool-pill">Python</span>
+      <span class="tool-pill">WhatsApp API</span>
+      <span class="tool-pill">Vapi</span>
+      <span class="tool-pill">Playwright</span>
+      <span class="tool-pill">Twilio</span>
+      <span class="tool-pill">Flask</span>
+      <span class="tool-pill">Selenium</span>
+      <span class="tool-pill">Meta Ads API</span>
+    </div>
+  </div>
+</div>
+
+
+<!-- ============================================================
+     PROBLEMS
+============================================================ -->
+<section id="problems" class="section">
+  <div class="container">
+    <div class="sec-head">
+      <p class="sec-tag">Sound Familiar?</p>
+      <h2 class="sec-title">The problems slowing<br>your business down</h2>
+      <p class="sec-sub">If any of these hit close to home, automation can help.</p>
+    </div>
+    <div class="problems-grid">
+      <div class="problem-card reveal">
+        <span class="p-icon">⏱️</span>
+        <div>
+          <h3>You respond to leads too late</h3>
+          <p>By the time you reply, they've already moved on to a competitor who was faster.</p>
+        </div>
+      </div>
+      <div class="problem-card reveal d1">
+        <span class="p-icon">📲</span>
+        <div>
+          <h3>WhatsApp is your inbox, calendar, and CRM</h3>
+          <p>You're manually handling every message, booking, and follow-up yourself.</p>
+        </div>
+      </div>
+      <div class="problem-card reveal d2">
+        <span class="p-icon">🔁</span>
+        <div>
+          <h3>You answer the same questions every single day</h3>
+          <p>"What are your prices?" "Are you available?" It never stops.</p>
+        </div>
+      </div>
+      <div class="problem-card reveal">
+        <span class="p-icon">📋</span>
+        <div>
+          <h3>Leads fall through the cracks</h3>
+          <p>No proper follow-up system means missed opportunities and lost revenue.</p>
+        </div>
+      </div>
+      <div class="problem-card reveal d1">
+        <span class="p-icon">🔧</span>
+        <div>
+          <h3>Your tools don't talk to each other</h3>
+          <p>You copy-paste between apps, spreadsheets, and forms — manually, every time.</p>
+        </div>
+      </div>
+      <div class="problem-card reveal d2">
+        <span class="p-icon">😩</span>
+        <div>
+          <h3>Admin work eats your whole day</h3>
+          <p>You spend more time managing operations than actually growing your business.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     HOW IT WORKS
+============================================================ -->
+<section id="how" class="section">
+  <div class="container">
+    <div class="sec-head">
+      <p class="sec-tag">The Process</p>
+      <h2 class="sec-title">Simple from start to finish</h2>
+      <p class="sec-sub">No technical knowledge needed on your end. Here's how we work together.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-n">01</div>
+        <h3>Free Consultation</h3>
+        <p>We talk through your current process and I identify where automation can save you the most time and money.</p>
+      </div>
+      <div class="step reveal d1">
+        <div class="step-n">02</div>
+        <h3>System Design</h3>
+        <p>I map out exactly what will be built — in plain language, no jargon — and get your approval before starting.</p>
+      </div>
+      <div class="step reveal d2">
+        <div class="step-n">03</div>
+        <h3>Build & Test</h3>
+        <p>I build the system, test it thoroughly, and keep you updated throughout. No surprises, ever.</p>
+      </div>
+      <div class="step reveal d3">
+        <div class="step-n">04</div>
+        <h3>Hand Over & Support</h3>
+        <p>You get a fully working system with a walkthrough. I stay available if anything needs adjusting.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     SERVICES
+============================================================ -->
+<section id="services" class="section">
+  <div class="container">
+    <div class="sec-head">
+      <p class="sec-tag">What I Offer</p>
+      <h2 class="sec-title">Services</h2>
+      <p class="sec-sub">Practical automation built for small businesses. No over-engineered, overpriced solutions.</p>
+    </div>
+    <div class="services-grid">
+
+      <div class="svc-card reveal">
+        <div class="svc-icon">📥</div>
+        <h3>Lead Capture & Follow-Up Automation</h3>
+        <p>Never lose a lead again. Systems that capture, organise, and follow up with your leads automatically.</p>
+        <ul class="svc-list">
+          <li>Auto-capture from forms, ads & websites</li>
+          <li>Instant WhatsApp / chat response</li>
+          <li>Automated follow-up sequences</li>
+          <li>Centralised lead tracking</li>
+        </ul>
+      </div>
+
+      <div class="svc-card reveal d1">
+        <div class="svc-icon">💬</div>
+        <h3>WhatsApp Automation & AI Chatbot</h3>
+        <p>Respond to customers 24/7 without lifting a finger. Smart bots that answer questions and book appointments.</p>
+        <ul class="svc-list">
+          <li>WhatsApp Business API setup</li>
+          <li>AI chatbot for common queries</li>
+          <li>Appointment booking workflows</li>
+          <li>Integration with your existing tools</li>
+        </ul>
+      </div>
+
+      <div class="svc-card reveal d2">
+        <div class="svc-icon">⚙️</div>
+        <h3>Business Process Automation (n8n)</h3>
+        <p>Connect your apps, kill repetitive tasks, and let your business run on autopilot for the routine stuff.</p>
+        <ul class="svc-list">
+          <li>Connect apps via APIs</li>
+          <li>Data movement and sync</li>
+          <li>Automated notifications & alerts</li>
+          <li>Custom workflow automation</li>
+        </ul>
+      </div>
+
+      <div class="svc-card reveal">
+        <div class="svc-icon">📊</div>
+        <h3>Web Scraping & Data Extraction</h3>
+        <p>Get structured, clean data from any website — automatically and reliably. No manual copy-pasting.</p>
+        <ul class="svc-list">
+          <li>Scrape any website (static or dynamic)</li>
+          <li>Clean CSV / Excel output</li>
+          <li>Scheduled recurring extraction</li>
+          <li>Handles complex pages & pagination</li>
+        </ul>
+      </div>
+
+      <div class="svc-card reveal d1">
+        <div class="svc-icon">🎙️</div>
+        <h3>AI Voice Receptionist</h3>
+        <p>An AI that answers your calls, talks naturally with customers, and handles bookings — 24/7, without you.</p>
+        <ul class="svc-list">
+          <li>Real-time voice conversations</li>
+          <li>Appointment booking & data capture</li>
+          <li>Natural, context-aware responses</li>
+          <li>Works while you sleep</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     PROJECTS
+============================================================ -->
+<section id="projects" class="section">
+  <div class="container">
+    <div class="sec-head">
+      <p class="sec-tag">Real Work</p>
+      <h2 class="sec-title">Projects I've built</h2>
+      <p class="sec-sub">Real systems solving real problems. Every project below was actually delivered.</p>
+    </div>
+    <div class="proj-grid">
+
+      <div class="proj-card reveal">
+        <div class="proj-num">Project 01</div>
+        <h3>AI WhatsApp Assistant with Automated Booking</h3>
+        <p class="proj-prob">Problem: A business was handling all customer messages and bookings manually — slow and inconsistent.</p>
+        <p class="proj-built">Built an AI-powered WhatsApp assistant using n8n and the Meta Business API. The bot answers queries, guides users through booking, and schedules appointments via Phorest — with automated reminders.</p>
+        <div class="proj-tags">
+          <span class="tag">n8n</span><span class="tag">Meta API</span><span class="tag">WhatsApp</span><span class="tag">Phorest</span>
+        </div>
+        <div class="proj-result">✅ Real-time customer handling, reduced manual work, better booking efficiency</div>
+      </div>
+
+      <div class="proj-card reveal d1">
+        <div class="proj-num">Project 02</div>
+        <h3>Telegram-Based Workflow Automation System</h3>
+        <p class="proj-prob">Problem: Field users had to navigate a complex web portal for every task — slow, frustrating, error-prone.</p>
+        <p class="proj-built">Replaced the portal with a simple Telegram interface. Users send natural language messages; the system uses n8n, Flask, and Playwright to log in, navigate, and submit forms automatically with multi-user session management.</p>
+        <div class="proj-tags">
+          <span class="tag">Telegram</span><span class="tag">Playwright</span><span class="tag">n8n</span><span class="tag">Flask</span>
+        </div>
+        <div class="proj-result">✅ Replaced a slow manual process with a fast, conversational workflow</div>
+      </div>
+
+      <div class="proj-card reveal d2">
+        <div class="proj-num">Project 03</div>
+        <h3>Automated Lead Capture & Follow-Up System</h3>
+        <p class="proj-prob">Problem: Leads from ads and forms were going cold because follow-ups were slow and inconsistent.</p>
+        <p class="proj-built">Built a system that captures leads from Meta Ads and forms, stores them centrally, fires instant WhatsApp responses, and triggers automated follow-up sequences — all without human input.</p>
+        <div class="proj-tags">
+          <span class="tag">Meta Ads</span><span class="tag">WhatsApp</span><span class="tag">n8n</span>
+        </div>
+        <div class="proj-result">✅ Faster responses and higher lead conversion potential</div>
+      </div>
+
+      <div class="proj-card reveal">
+        <div class="proj-num">Project 04</div>
+        <h3>Restaurant Data Extraction Tool</h3>
+        <p class="proj-prob">Problem: A client needed hundreds of restaurant entries scraped from a large website — manually impossible at scale.</p>
+        <p class="proj-built">Built a Python + Selenium scraper that automatically navigates pages, handles dynamic content and pagination, and delivers clean, organised CSV output ready for analysis.</p>
+        <div class="proj-tags">
+          <span class="tag">Python</span><span class="tag">Selenium</span><span class="tag">CSV</span>
+        </div>
+        <div class="proj-result">✅ Data delivered accurately, on time, within budget</div>
+      </div>
+
+      <div class="proj-card reveal d1">
+        <div class="proj-num">Project 05</div>
+        <h3>AI Voice Receptionist for Appointment Booking</h3>
+        <p class="proj-prob">Problem: Missed calls meant missed business — no system existed to handle incoming calls automatically.</p>
+        <p class="proj-built">Built a voice AI receptionist using Whisper (speech-to-text), Groq (LLaMA 3), and TTS. Later optimised with Vapi.ai for reliable real-time interactions. Handles multi-turn conversations, captures caller details, and assists with bookings.</p>
+        <div class="proj-tags">
+          <span class="tag">Vapi.ai</span><span class="tag">Whisper</span><span class="tag">Groq</span><span class="tag">Twilio</span>
+        </div>
+        <div class="proj-result">✅ Scalable AI receptionist handling calls 24/7</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     TESTIMONIALS
+============================================================ -->
+<section id="testimonials" class="section">
+  <div class="container">
+    <div class="sec-head">
+      <p class="sec-tag">Client Reviews</p>
+      <h2 class="sec-title">What clients say</h2>
+      <p class="sec-sub">Every review is real. 100% five-star rating across all freelance platforms.</p>
+    </div>
+    <div class="test-grid">
+
+      <div class="test-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="test-text">"He is a very professional person... and a good, honest person. I will work with you again."</p>
+        <div class="test-author">
+          <div class="avatar">G</div>
+          <div>
+            <div class="author-name">Gurkan G.</div>
+            <div class="author-proj">Email Automation Project</div>
+          </div>
+          <span class="plat-badge">Freelancer.in</span>
+        </div>
+      </div>
+
+      <div class="test-card reveal d1">
+        <div class="stars">★★★★★</div>
+        <p class="test-text">"Good in work and easily understands my requirements."</p>
+        <div class="test-author">
+          <div class="avatar">T</div>
+          <div>
+            <div class="author-name">Anonymous Client</div>
+            <div class="author-proj">Python Automation Project</div>
+          </div>
+          <span class="plat-badge">Freelancer.in</span>
+        </div>
+      </div>
+
+      <div class="test-card reveal d2">
+        <div class="stars">★★★★★</div>
+        <p class="test-text">"The freelancer is highly skilled and completed all tasks on time while staying within the budget effectively."</p>
+        <div class="test-author">
+          <div class="avatar">T</div>
+          <div>
+            <div class="author-name">Anonymous Client</div>
+            <div class="author-proj">Restaurant Data Scraping</div>
+          </div>
+          <span class="plat-badge">Freelancer.in</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     WHY ME
+============================================================ -->
+<section id="about" class="section">
+  <div class="container">
+    <div class="why-grid">
+      <div>
+        <p class="sec-tag">Why Work With Me</p>
+        <h2 class="sec-title">A real person,<br>not an agency</h2>
+        <p class="sec-sub" style="margin-bottom:40px;">
+          I'm early in my freelancing journey — which means full dedication, flexible pricing,
+          and someone who genuinely cares about your result, not just closing a contract.
+        </p>
+        <div class="why-pts">
+          <div class="why-pt reveal">
+            <div class="why-ico"><i class="fas fa-hammer"></i></div>
+            <div class="why-t">
+              <h4>Real projects, not just tutorials</h4>
+              <p>Every system I build comes from hands-on experience delivering real outcomes for real clients.</p>
+            </div>
+          </div>
+          <div class="why-pt reveal d1">
+            <div class="why-ico"><i class="fas fa-comments"></i></div>
+            <div class="why-t">
+              <h4>I speak plain language, no jargon</h4>
+              <p>You'll always know what's being built and why — without needing a technical background.</p>
+            </div>
+          </div>
+          <div class="why-pt reveal d2">
+            <div class="why-ico"><i class="fas fa-check-double"></i></div>
+            <div class="why-t">
+              <h4>I stay until it works</h4>
+              <p>I don't disappear after delivery. I make sure the system actually runs smoothly for your business.</p>
+            </div>
+          </div>
+          <div class="why-pt reveal d3">
+            <div class="why-ico"><i class="fas fa-tag"></i></div>
+            <div class="why-t">
+              <h4>Flexible pricing, no hidden costs</h4>
+              <p>I charge fairly and work within your budget. No agency markup, no surprises on the invoice.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="id-card reveal">
+        <img src="anas.jpg" alt="Anas Kaithakoden"
+            style="width:84px;height:84px;border-radius:50%;object-fit:cover;
+            margin:0 auto 18px;border:2px solid var(--accent-bdr);display:block;">
+
+        <p class="id-name">Anas Kaithakoden</p>
+        <p class="id-role">Automation Engineer · Kerala, India</p>
+        <p class="id-bio">
+          I build automation systems for small businesses — from WhatsApp chatbots and lead
+          capture pipelines to AI voice receptionists. My goal is simple: save you time and
+          help you win more customers.
+        </p>
+        <div class="socials">
+          <a href="https://github.com/Anas-Kaithakoden" target="_blank" class="soc-link" title="GitHub">
+            <i class="fab fa-github"></i>
+          </a>
+          <a href="http://www.linkedin.com/in/anas-kaithakoden-93295721a" target="_blank" class="soc-link" title="LinkedIn">
+            <i class="fab fa-linkedin-in"></i>
+          </a>
+          <a href="https://www.upwork.com/freelancers/~0173f9ca8b023546d6?mp_source=share" target="_blank" class="soc-link" title="Upwork">
+            <i class="fas fa-briefcase"></i>
+          </a>
+          <a href="https://www.freelancer.in/u/Anaskkm?sb=t" target="_blank" class="soc-link" title="Freelancer">
+            <i class="fas fa-laptop-code"></i>
+          </a>
+          <a href="https://calendly.com/anaskaithakoden/30min" target="_blank" class="soc-link" title="Book a Call">
+            <i class="far fa-calendar-check"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     CTA
+============================================================ -->
+<section id="cta">
+  <div class="container">
+    <div class="cta-box">
+      <h2>Ready to stop doing<br>things manually?</h2>
+      <p>Let's talk about what we can automate in your business. Free call, no pressure, no commitment.</p>
+      <div class="cta-acts">
+        <a href="https://wa.me/917593990135?text=Hi%20Anas%2C%20I%20found%20your%20website%20and%20I%27m%20interested%20in%20automating%20my%20business."
+           target="_blank" class="btn btn-primary">
+          <i class="fab fa-whatsapp"></i> Message on WhatsApp
+        </a>
+        <a href="https://calendly.com/anaskaithakoden/30min" target="_blank" class="btn btn-outline">
+          <i class="far fa-calendar-alt"></i> Book a Free 30-Min Call
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     CONTACT
+============================================================ -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-grid">
+
+      <div class="contact-info">
+        <h2>Get in touch</h2>
+        <p>Pick whatever's easiest. I usually respond within a few hours.</p>
+        <div class="c-methods">
+          <a href="https://wa.me/917593990135" target="_blank" class="c-method">
+            <div class="c-ico ico-wa"><i class="fab fa-whatsapp"></i></div>
+            <div>
+              <strong>WhatsApp</strong>
+              <span>+91 75939 90135 — fastest way to reach me</span>
+            </div>
+          </a>
+          <a href="mailto:anaskaithakoden@gmail.com" class="c-method">
+            <div class="c-ico ico-email"><i class="fas fa-envelope"></i></div>
+            <div>
+              <strong>Email</strong>
+              <span>anaskaithakoden@gmail.com</span>
+            </div>
+          </a>
+          <a href="https://calendly.com/anaskaithakoden/30min" target="_blank" class="c-method">
+            <div class="c-ico ico-cal"><i class="far fa-calendar-check"></i></div>
+            <div>
+              <strong>Book a Free 30-Min Call</strong>
+              <span>calendly.com/anaskaithakoden</span>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <h2 style="font-size:1.4rem;font-weight:800;letter-spacing:-0.02em;margin-bottom:20px;">Find me on</h2>
+        <div class="profiles">
+          <a href="https://github.com/Anas-Kaithakoden" target="_blank" class="prof-link">
+            <div class="prof-left">
+              <div class="prof-ico"><i class="fab fa-github"></i></div>
+              <div><strong>GitHub</strong><span>View my code & projects</span></div>
+            </div>
+            <i class="fas fa-arrow-right prof-arr"></i>
+          </a>
+          <a href="http://www.linkedin.com/in/anas-kaithakoden-93295721a" target="_blank" class="prof-link">
+            <div class="prof-left">
+              <div class="prof-ico"><i class="fab fa-linkedin-in"></i></div>
+              <div><strong>LinkedIn</strong><span>Connect professionally</span></div>
+            </div>
+            <i class="fas fa-arrow-right prof-arr"></i>
+          </a>
+          <a href="https://www.upwork.com/freelancers/~0173f9ca8b023546d6?mp_source=share" target="_blank" class="prof-link">
+            <div class="prof-left">
+              <div class="prof-ico"><i class="fas fa-briefcase"></i></div>
+              <div><strong>Upwork</strong><span>Hire me for your project</span></div>
+            </div>
+            <i class="fas fa-arrow-right prof-arr"></i>
+          </a>
+          <a href="https://www.freelancer.in/u/Anaskkm?sb=t" target="_blank" class="prof-link">
+            <div class="prof-left">
+              <div class="prof-ico"><i class="fas fa-laptop-code"></i></div>
+              <div><strong>Freelancer</strong><span>See completed projects & reviews</span></div>
+            </div>
+            <i class="fas fa-arrow-right prof-arr"></i>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     FOOTER
+============================================================ -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <p class="foot-copy">© 2026 Anas Kaithakoden · Built for small businesses.</p>
+      <div class="foot-links">
+        <a href="mailto:anaskaithakoden@gmail.com">Email</a>
+        <a href="https://github.com/Anas-Kaithakoden" target="_blank">GitHub</a>
+        <a href="https://calendly.com/anaskaithakoden/30min" target="_blank">Book a Call</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+<!-- WhatsApp floating button -->
+<a href="https://wa.me/917593990135?text=Hi%20Anas%2C%20I%20found%20your%20website%20and%20I%27m%20interested%20in%20automation%20for%20my%20business."
+   target="_blank"
+   class="wa-float"
+   title="Chat on WhatsApp"
+   aria-label="Chat on WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+
+<script>
+  // Sticky nav background
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // Mobile nav toggle
+  const navToggle = document.getElementById('navToggle');
+  const navLinks  = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('open');
+    navToggle.querySelector('i').className = open ? 'fas fa-times' : 'fas fa-bars';
+  });
+  navLinks.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      navToggle.querySelector('i').className = 'fas fa-bars';
+    });
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.08, rootMargin: '0px 0px -36px 0px' });
+  reveals.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
